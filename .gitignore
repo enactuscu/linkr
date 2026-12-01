@@ -12,11 +12,10 @@ next-env.d.ts
 /build
 
 # secrets - NEVER commit these
+# every .env file, in any folder (.env, .env.local, .env.production, .env.staging.local, ...)
 .env
-.env.local
-.env.*.local
-.env.development
-.env.production
+.env.*
+*.env
 *.pem
 *.key
 
