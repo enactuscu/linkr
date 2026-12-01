@@ -1,0 +1,8 @@
+# LINKR web app on Netlify (Next.js is detected automatically and runs on Netlify's Next.js runtime).
+# The AI matching service is deployed separately on Railway (see railway.json and server/).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"

@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: #0a1128;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-navy-900 font-sans text-white antialiased;
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: rgba(0, 229, 160, 0.3);
+  }
+  input,
+  textarea,
+  select {
+    color-scheme: dark;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #243260;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border border-white/10 bg-navy-800/80 shadow-card;
+  }
+  .surface-soft {
+    @apply rounded-2xl border border-white/5 bg-navy-700/40;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-brand;
+  }
+  .hero-glow {
+    background:
+      radial-gradient(60% 50% at 80% 0%, rgba(0, 229, 160, 0.18), transparent 70%),
+      radial-gradient(50% 40% at 0% 20%, rgba(36, 50, 96, 0.9), transparent 70%);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-white/5;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+}
