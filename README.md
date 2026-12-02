@@ -53,7 +53,7 @@ cp .env.example .env.local
 
 ### 2. Supabase
 1. Create a project at https://supabase.com.
-2. **SQL Editor** → paste and run `supabase/setup-all.sql` (this is migrations `0001`–`0004` combined). Or run the four files in `supabase/migrations/` in order.
+2. **SQL Editor** → paste and run `supabase/setup-all.sql` (this is migrations `0001`–`0005` combined). Or run the five files in `supabase/migrations/` in order.
 3. **Authentication → Providers → Email** → turn **off "Confirm email"** (so sign-up and demo logins work instantly).
 4. **Project Settings → API**: copy the values into `.env.local`.
 

@@ -1,6 +1,6 @@
 -- =====================================================================
 -- LINKR  -  0001  Core schema
--- Run order: 0001_schema.sql -> 0002_rls.sql -> 0003_functions.sql -> 0004_integrity_guards.sql
+-- Run order: 0001_schema.sql -> 0002_rls.sql -> 0003_functions.sql -> 0004_integrity_guards.sql -> 0005_api_grants.sql
 -- =====================================================================
 
 create extension if not exists "pgcrypto";

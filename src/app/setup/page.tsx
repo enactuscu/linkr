@@ -54,7 +54,7 @@ export default function SetupPage() {
       </ul>
 
       <ol className="mt-8 list-decimal space-y-2 pl-5 text-sm text-white/80">
-        <li>Create a project at supabase.com and run the 4 files in <code>supabase/migrations</code> in the SQL editor.</li>
+        <li>Create a project at supabase.com and run the 5 files in <code>supabase/migrations</code> in the SQL editor.</li>
         <li>Copy the Project URL, anon key and service-role key into <code>.env.local</code>.</li>
         <li>Create a Gemini key at aistudio.google.com/apikey and add it as <code>GEMINI_API_KEY</code> (used by the AI service).</li>
         <li>Run <code>npm run seed</code> to load the demo data, then run <code>npm run dev</code> and <code>npm run dev:api</code>.</li>
