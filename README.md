@@ -18,7 +18,7 @@ Business creates opportunity → Gemini matches students → Student sees "Recom
 | Framework | Next.js 15 (App Router), React 19, TypeScript |
 | UI | Tailwind CSS + hand-written shadcn-style components, lucide-react |
 | Database / Auth | Supabase (Postgres, Auth, Row Level Security) |
-| AI | Google Gemini via `@google/genai` (default model `gemini-2.5-flash`, set by `GEMINI_MODEL`) |
+| AI | Google Gemini via `@google/genai` (default model `gemini-3.5-flash-lite`, set by `GEMINI_MODEL`) |
 | Hosting | Web app on **Netlify**, AI service (`server/`) on **Railway** |
 
 ## Architecture
@@ -68,7 +68,7 @@ Create a key at https://aistudio.google.com/apikey and put it in `.env.local`.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Settings → API → anon public key | yes |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Settings → API → service_role key | **no (server only)** |
 | `GEMINI_API_KEY` | Google AI Studio | **no (server only)** |
-| `GEMINI_MODEL` | optional, default `gemini-2.5-flash` | no |
+| `GEMINI_MODEL` | optional, default `gemini-3.5-flash-lite` | no |
 | `DEMO_USER_PASSWORD` | any password for the demo accounts | no |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` locally, your Netlify URL in production | yes |
 | `NEXT_PUBLIC_DEMO_MODE` | `true` shows one-click demo logins | yes |

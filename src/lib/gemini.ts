@@ -2,7 +2,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { geminiConfigured } from "@/lib/supabase/env";
 
 export { geminiConfigured };
-export const GEMINI_MODEL = () => process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+export const GEMINI_MODEL = () => process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 
 /** Thrown for anything that goes wrong talking to Gemini. `message` is safe to show to users. */
 export class GeminiError extends Error {
