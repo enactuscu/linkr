@@ -104,6 +104,19 @@ Both deploy from the same GitHub repo (`.env.local` is git-ignored). Deploy the 
 3. Deploy, then make sure the Netlify URL is in Railway's `ALLOWED_ORIGINS`. `NEXT_PUBLIC_*` values are baked in at build time, so redeploy Netlify after changing them.
 4. Run `npm run seed` locally once against the same Supabase project.
 
+### Live URLs
+- Web app: https://linkr-demo.netlify.app
+- AI service: https://linkr-production-07d0fcdd.up.railway.app (`/health`)
+
+### How changes reach production
+The Netlify site is on the free plan, which builds a private repo only for commits by its one linked Git account (the Enactus GitHub account). So:
+
+1. Work on a branch with your own GitHub account and open a pull request into `main`. Don't push to `main` directly.
+2. The Enactus account merges it with **Create a merge commit**. Not *Squash and merge* or *Rebase and merge*: those keep the PR author as the commit author, and Netlify will refuse to build.
+3. The merge triggers the Netlify production deploy and the Railway redeploy.
+
+Netlify deploy previews on pull requests will show as failed for the same reason; that's expected. Making the repo public or upgrading Netlify to Pro removes this restriction.
+
 ## 2–3 minute demo script
 1. **Landing** – show the problem and tagline (15 s).
 2. **Login as GlowSkin** (demo button) → **Create opportunity** → click the *Campus Social Media Campaign* / ambassador quick-fill → Publish.
