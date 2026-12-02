@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/env";
-import { DEMO_PASSWORD_FALLBACK, getDemoAccount } from "@/lib/demo";
+import { demoPassword, getDemoAccount } from "@/lib/demo";
 
 export interface AuthState {
   error?: string;
@@ -72,11 +72,13 @@ export async function demoLogin(formData: FormData): Promise<void> {
 
   const account = getDemoAccount(String(formData.get("key") ?? ""));
   if (!account) redirect("/login?error=demo");
+  const password = demoPassword();
+  if (!password) redirect("/login?error=demo");
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({
     email: account.email,
-    password: process.env.DEMO_USER_PASSWORD || DEMO_PASSWORD_FALLBACK,
+    password,
   });
   if (error || !data.user) redirect("/login?error=demo");
 

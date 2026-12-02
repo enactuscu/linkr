@@ -19,7 +19,7 @@ config();
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { adminConfigured, geminiConfigured } from "../src/lib/supabase/env";
-import { DEMO_ACCOUNTS, DEMO_PASSWORD_FALLBACK, type DemoKey } from "../src/lib/demo";
+import { DEMO_ACCOUNTS, demoPassword, type DemoKey } from "../src/lib/demo";
 import { matchStudentsForOpportunity } from "../src/lib/matching";
 
 const PRIMARY_UNIVERSITY = "Covenant University";
@@ -237,7 +237,8 @@ async function main() {
       "Missing Supabase credentials. Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY in .env.local (see .env.example).",
     );
   }
-  const password = process.env.DEMO_USER_PASSWORD || DEMO_PASSWORD_FALLBACK;
+  const password: string =
+    demoPassword() ?? fail("Set DEMO_USER_PASSWORD in .env.local (the shared password for the demo accounts).");
   if (password.length < 8) fail("DEMO_USER_PASSWORD must be at least 8 characters.");
 
   const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL as string, process.env.SUPABASE_SERVICE_ROLE_KEY as string, {

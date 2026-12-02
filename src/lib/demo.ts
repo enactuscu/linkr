@@ -32,7 +32,14 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
   { key: "amaka", role: "student", email: "amaka@demo.linkr.app", name: "Amaka Eze", label: "Amaka" },
 ];
 
-export const DEMO_PASSWORD_FALLBACK = "LinkrDemo2026!";
+/**
+ * Shared password of the seeded demo accounts. Server only: it is read from the
+ * environment at runtime and never hard-coded, so it is not bundled into the build.
+ */
+export function demoPassword(): string | null {
+  const value = process.env.DEMO_USER_PASSWORD?.trim();
+  return value ? value : null;
+}
 
 export function getDemoAccount(key: string): DemoAccount | undefined {
   return DEMO_ACCOUNTS.find((a) => a.key === key);
